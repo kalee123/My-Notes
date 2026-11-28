@@ -17,3 +17,7 @@
      - [Bridge](LLD/structural/Bridge.md) ([code](LLD/structural/Bridge-Code/))
    - [Behavioral](LLD/behavioral/05-Behavioral-Design-Patterns.md)
    - [Architectural](LLD/architectural/06-Architectural-Design-Patterns.md)
+
+## Interviews
+1. [IDFC Round 1: Garden Watering](Interviews/IDFC-Round1-Garden-Watering.md)
+2. [Tekion: Multi-source News Aggregator](Interviews/Tekion-News-Aggregator.md)
