@@ -16,7 +16,7 @@
      - [Adapter](LLD/structural/Adaptor.md) ([code](LLD/structural/Adapter-Code/))
      - [Bridge](LLD/structural/Bridge.md) ([code](LLD/structural/Bridge-Code/))
    - [Behavioral](LLD/behavioral/05-Behavioral-Design-Patterns.md)
-     - [Chain of Responsibility](LLD/behavioral/ChainOfResponsibility.md)
+     - [Chain of Responsibility](LLD/behavioral/ChainOfResponsibility.md) ([code](LLD/behavioral/ChainOfResponsibility-Code/))
    - [Architectural](LLD/architectural/06-Architectural-Design-Patterns.md)
 
 ## Interviews

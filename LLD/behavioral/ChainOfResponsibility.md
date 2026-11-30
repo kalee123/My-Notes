@@ -144,6 +144,96 @@ The client only calls `l1`. Adding a director is one new class and one more `set
 
 `SupportHandler` is an abstract class and not an interface because all handlers share a field (`next`) and code (`handle`).
 
+## Second example: ATM cash dispenser
+
+Runnable code is in [ChainOfResponsibility-Code/](ChainOfResponsibility-Code/).
+
+Each note size is one handler. Every handler gives the notes it can and passes **what is left** to the next one.
+
+```
+3800 ──► Dispenser2000 ──► Dispenser500 ──► Dispenser100
+          gives 1 note      gives 3 notes     gives 3 notes
+          passes on 1800    passes on 300     passes on 0
+```
+
+```java
+public abstract class NoteDispenser {
+
+    private NoteDispenser next;
+
+    public NoteDispenser setNext(NoteDispenser next) {
+        this.next = next;
+        return next;
+    }
+
+    public void dispense(int amount) {
+        int notes = amount / noteValue();         // how many of my notes fit
+        int remaining = amount % noteValue();     // what I could not cover
+
+        if (notes > 0) {
+            System.out.println(noteValue() + " x " + notes);
+        }
+
+        if (remaining == 0) {
+            return;                               // done, nothing to pass on
+        }
+        if (next != null) {
+            next.dispense(remaining);             // pass the rest along the chain
+        } else {
+            System.out.println("Cannot dispense remaining " + remaining);
+        }
+    }
+
+    protected abstract int noteValue();
+}
+```
+
+A concrete handler only says which note it holds:
+
+```java
+public class Dispenser2000 extends NoteDispenser {
+
+    @Override
+    protected int noteValue() {
+        return 2000;
+    }
+}
+```
+
+```java
+NoteDispenser atm = new Dispenser2000();
+atm.setNext(new Dispenser500()).setNext(new Dispenser100());
+
+atm.dispense(3800);
+```
+
+```
+2000 x 1
+500 x 3
+100 x 3
+```
+
+What an `if / else` ladder cannot do: the ATM runs out of 2000 notes. The chain is simply built without that
+link, and no handler code changes.
+
+```java
+NoteDispenser atmWithout2000 = new Dispenser500();
+atmWithout2000.setNext(new Dispenser100());
+
+atmWithout2000.dispense(3800);      // 500 x 7, 100 x 3
+```
+
+Withdrawing 3850 prints `Cannot dispense remaining 50`: the request fell off the end of the chain.
+
+## Is it just an if check?
+
+Yes, each handler holds one `if`. The pattern does not remove the checks; it moves them so each class owns
+only its own.
+
+- For a few short branches, plain `if / else` is simpler and better.
+- The chain pays off when handlers are large, change often, come from different places (my filter inside
+  Spring's chain), or must be arranged at run time (the ATM without 2000 notes).
+
 ## Two ways a chain can work
 
 | Style | What each handler does | Example |
