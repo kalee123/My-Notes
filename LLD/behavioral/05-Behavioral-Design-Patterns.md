@@ -6,6 +6,8 @@ Behavioral patterns deal with **how objects communicate and share responsibiliti
 
 Why this matters: when objects talk to each other directly and know too much about one another, a change in one breaks the others. Behavioral patterns keep that communication loosely coupled.
 
+![Behavioral design patterns](../images/behavioral-patterns.png)
+
 ## Patterns
 
 | Pattern | In one line | Use it when |
@@ -29,3 +31,9 @@ Why this matters: when objects talk to each other directly and know too much abo
 - **Observer vs Mediator**: Observer is one-to-many broadcasting; Mediator is a central hub coordinating many-to-many communication.
 - **Command vs Memento**: both support undo. Command stores the action; Memento stores the state.
 - **Chain of Responsibility vs Command**: Chain decides who handles a request; Command packages what the request is.
+
+## Chain of Responsibility
+
+Let a request pass along a chain of handlers, where each one either handles it or passes it to the next.
+
+Full notes: [ChainOfResponsibility.md](ChainOfResponsibility.md)
